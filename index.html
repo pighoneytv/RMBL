@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RMBL | 공식 리그 포털</title>
   <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <!-- PDF 읽기용 PDF.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --black: #0a0d14;
@@ -340,11 +342,19 @@
       border-radius: 6px;
     }
 
-    /* 6. 프로필 */
+    /* 6. 프로필 & 시트/PDF 로더 */
+    .profile-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
     .filter-tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 20px;
       flex-wrap: wrap;
     }
 
@@ -361,6 +371,37 @@
       background: var(--black);
       color: var(--white);
       border-color: var(--black);
+    }
+
+    .import-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .import-input {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      font-size: 0.86rem;
+      min-width: 220px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
+    .profile-status-msg {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
     .profile-grid {
@@ -391,7 +432,7 @@
     }
 
     .back-num {
-      font-size: 1.8rem;
+      font-size: 1.6rem;
       font-weight: 900;
       opacity: 0.9;
     }
@@ -433,7 +474,7 @@
       align-items: center;
     }
 
-    /* 8. 응원가 (20곡 그리드 & 플레이어) */
+    /* 8. 응원가 (가사 없음 · 20곡 플레이어) */
     .song-controls-bar {
       display: flex;
       justify-content: space-between;
@@ -461,7 +502,7 @@
     .song-card {
       background: var(--white);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 20px;
       border-left: 5px solid var(--blue);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
       display: flex;
@@ -471,13 +512,6 @@
 
     .song-card.red-accent {
       border-left-color: var(--red);
-    }
-
-    .song-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
     }
 
     .song-title-wrap h4 {
@@ -499,21 +533,6 @@
     .song-audio {
       width: 100%;
       height: 38px;
-    }
-
-    .lyrics-box {
-      background: #f8fafc;
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      white-space: pre-line;
-      color: #1e293b;
-      border: 1px solid #e2e8f0;
-      display: none;
-    }
-
-    .lyrics-box.open {
-      display: block;
     }
 
     /* 푸터 */
@@ -755,74 +774,32 @@
     </div>
   </section>
 
-  <!-- 6. 프로필 -->
+  <!-- 6. 프로필 (구글 시트 CSV / PDF 연동) -->
   <section id="profiles">
     <div class="section-header">
       <h2>프로필</h2>
       <span>PLAYERS & STAFF</span>
     </div>
-    <div class="filter-tabs">
-      <button class="tab-btn active" onclick="filterProfiles('all', this)">전체</button>
-      <button class="tab-btn" onclick="filterProfiles('player', this)">선수단</button>
-      <button class="tab-btn" onclick="filterProfiles('staff', this)">운영·심판진</button>
-    </div>
-    <div class="profile-grid" id="profileGrid">
-      <div class="profile-card" data-role="player">
-        <div class="profile-top">
-          <div>
-            <strong>김민준</strong>
-            <div style="font-size:0.8rem; opacity:0.85;">블루 나이츠 · 주장</div>
-          </div>
-          <span class="back-num">#07</span>
-        </div>
-        <div class="profile-body">
-          <p><strong>포지션:</strong> 핵심 에이스</p>
-          <p><strong>시즌 기록:</strong> 타율 .385 / 8홈런</p>
-        </div>
+
+    <div class="profile-toolbar">
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterProfiles('all', this)">전체</button>
+        <button class="tab-btn" onclick="filterProfiles('player', this)">선수단</button>
+        <button class="tab-btn" onclick="filterProfiles('staff', this)">운영·심판진</button>
       </div>
 
-      <div class="profile-card" data-role="player">
-        <div class="profile-top red-bg">
-          <div>
-            <strong>이서준</strong>
-            <div style="font-size:0.8rem; opacity:0.85;">레드 호크스 · 투수</div>
-          </div>
-          <span class="back-num">#18</span>
-        </div>
-        <div class="profile-body">
-          <p><strong>포지션:</strong> 선발 투수</p>
-          <p><strong>시즌 기록:</strong> 6승 1패 / 평균자책 1.85</p>
-        </div>
-      </div>
-
-      <div class="profile-card" data-role="staff">
-        <div class="profile-top">
-          <div>
-            <strong>박지훈</strong>
-            <div style="font-size:0.8rem; opacity:0.85;">리그 운영위원회</div>
-          </div>
-          <span class="back-num">ADMIN</span>
-        </div>
-        <div class="profile-body">
-          <p><strong>담당:</strong> 경기 일정 및 기록 총괄</p>
-          <p><strong>자격:</strong> 공식 리그 운영진</p>
-        </div>
-      </div>
-
-      <div class="profile-card" data-role="staff">
-        <div class="profile-top red-bg">
-          <div>
-            <strong>최현우</strong>
-            <div style="font-size:0.8rem; opacity:0.85;">공식 심판진</div>
-          </div>
-          <span class="back-num">UMP</span>
-        </div>
-        <div class="profile-body">
-          <p><strong>담당:</strong> 주심 및 규칙 판정</p>
-          <p><strong>자격:</strong> 리그 공인 심판 자격</p>
-        </div>
+      <div class="import-box">
+        <input type="text" id="sheetUrlInput" class="import-input" placeholder="구글 시트 CSV 게시 링크 붙여넣기..." />
+        <button class="btn-sm btn-blue" onclick="loadFromSheetInput()">시트 연결</button>
+        <label class="btn-sm btn-red" style="display:inline-block;">
+          시트(CSV) / PDF 올리기
+          <input type="file" id="profileFileInput" accept=".csv,.pdf" style="display:none;" onchange="handleProfileFile(event)" />
+        </label>
       </div>
     </div>
+
+    <div class="profile-status-msg" id="profileStatusMsg">기본 프로필이 표시되고 있습니다. 구글 시트 링크를 연결하거나 CSV/PDF 파일을 올리면 자동 반영됩니다.</div>
+    <div class="profile-grid" id="profileGrid"></div>
   </section>
 
   <!-- 7. 응원단 & 8. 응원가 -->
@@ -860,13 +837,13 @@
     </div>
 
     <div class="song-controls-bar">
-      <div class="filter-tabs" style="margin-bottom:0;">
+      <div class="filter-tabs">
         <button class="tab-btn active" onclick="filterSongs('all', this)">전체 (20)</button>
         <button class="tab-btn" onclick="filterSongs('리그 공식', this)">리그 공식</button>
         <button class="tab-btn" onclick="filterSongs('팀 응원가', this)">팀 응원가</button>
         <button class="tab-btn" onclick="filterSongs('찬스·선수', this)">찬스·선수</button>
       </div>
-      <input type="text" id="songSearch" class="song-search" placeholder="곡 제목이나 가사 검색..." oninput="renderSongs()" />
+      <input type="text" id="songSearch" class="song-search" placeholder="곡 제목 검색..." oninput="renderSongs()" />
     </div>
 
     <div class="song-grid" id="songGrid"></div>
@@ -875,36 +852,57 @@
   <!-- 푸터 -->
   <footer>
     <p><strong>RMBL OFFICIAL LEAGUE</strong> · All Rights Reserved.</p>
-    <p style="margin-top: 6px; font-size: 0.82rem;">응원가 파일은 저장소의 <code>audio/song1.mp3</code> ~ <code>audio/song20.mp3</code> 경로에 업로드해 주세요.</p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">응원가 MP3는 저장소의 <code>audio/song1.mp3</code> ~ <code>audio/song20.mp3</code>에 업로드하세요.</p>
   </footer>
 
   <script>
-    // ==========================================
-    // 응원가 20곡 목록 (제목, 분류, 파일경로, 가사 수정 가능)
-    // ==========================================
-    const CHEER_SONGS = [
-      { id: 1,  category: "리그 공식", title: "01. RMBL 공식 찬가 - 승리의 함성", file: "./audio/song1.mp3",  lyrics: "푸른 심장 붉은 열정 하나로 모여\n거침없이 달려간다 승리를 향해\n워어어~ 영원한 챔피언 RMBL!" },
-      { id: 2,  category: "리그 공식", title: "02. 개막 오프닝 앤섬", file: "./audio/song2.mp3",  lyrics: "지금 이 순간 시작되는 전설\n모두 함께 외쳐라 RMBL!" },
-      { id: 3,  category: "리그 공식", title: "03. 라인업 출정가", file: "./audio/song3.mp3",  lyrics: "한 걸음씩 나아간다 승리의 길로\n우리의 이름은 RMBL!" },
-      { id: 4,  category: "리그 공식", title: "04. 승리 세리머니 송", file: "./audio/song4.mp3",  lyrics: "승리의 깃발을 높이 들어라\n오늘의 주인공은 바로 우리다!" },
-      { id: 5,  category: "팀 응원가", title: "05. 블루 나이츠 메인 응원가", file: "./audio/song5.mp3",  lyrics: "푸른 기사단 거침없이 진격하라\n승리는 언제나 블루 나이츠의 것!" },
-      { id: 6,  category: "팀 응원가", title: "06. 레드 호크스 메인 응원가", file: "./audio/song6.mp3",  lyrics: "붉은 날개를 펼치고 비상하라\n하늘을 지배하라 레드 호크스!" },
-      { id: 7,  category: "팀 응원가", title: "07. 블랙 팬서스 메인 응원가", file: "./audio/song7.mp3",  lyrics: "어둠을 가르는 폭발적인 질주\n끝까지 물러서지 않는다 블랙 팬서스!" },
-      { id: 8,  category: "팀 응원가", title: "08. 화이트 울브즈 메인 응원가", file: "./audio/song8.mp3",  lyrics: "하얀 늑대의 포효가 울려 퍼진다\n하나 된 힘으로 승리하라 화이트 울브즈!" },
-      { id: 9,  category: "팀 응원가", title: "09. 블루 나이츠 승리의 연가", file: "./audio/song9.mp3",  lyrics: "워어어어~ 블루 나이츠!\n끝까지 함께 간다 승리의 그날까지!" },
-      { id: 10, category: "팀 응원가", title: "10. 레드 호크스 투혼가", file: "./audio/song10.mp3", lyrics: "뜨거운 심장으로 맞서 싸워라\n불꽃처럼 타올라라 레드 호크스!" },
-      { id: 11, category: "팀 응원가", title: "11. 블랙 팬서스 돌격가", file: "./audio/song11.mp3", lyrics: "전진하라 블랙 팬서스 (짝짝 짝짝짝!)\n승리의 함성을 울려라!" },
-      { id: 12, category: "팀 응원가", title: "12. 화이트 울브즈 환희가", file: "./audio/song12.mp3", lyrics: "달려라 화이트 울브즈 저 끝까지\n우리의 승리를 노래하자!" },
-      { id: 13, category: "찬스·선수", title: "13. 공통 찬스 응원가 - 돌파하라!", file: "./audio/song13.mp3", lyrics: "날려버려 저 하늘 끝까지 (짝짝 짝짝짝!)\n멈추지 마 우리의 질주는 지금부터야!" },
-      { id: 14, category: "찬스·선수", title: "14. 공통 안타·득점 콜", file: "./audio/song14.mp3", lyrics: "안타! 안타! 날려버려라!\n득점! 득점! 승리를 가져와라!" },
-      { id: 15, category: "찬스·선수", title: "15. 홈런 대포 응원가", file: "./audio/song15.mp3", lyrics: "담장을 넘어 저 별빛까지\n쏘아 올려라 홈런포!" },
-      { id: 16, category: "찬스·선수", title: "16. 삼진 아웃 방어가", file: "./audio/song16.mp3", lyrics: "스트라이크 아웃! 완벽한 제구\n철벽 마운드를 지켜라!" },
-      { id: 17, category: "찬스·선수", title: "17. 역전 만루 찬스가", file: "./audio/song17.mp3", lyrics: "지금이 기회다 뒤집어라!\n모두 일어나 함께 외쳐라!" },
-      { id: 18, category: "찬스·선수", title: "18. 9회말 끝내기 응원가", file: "./audio/song18.mp3", lyrics: "마지막 아웃카운트 그 순간까지\n포기는 없다 끝까지 간다!" },
-      { id: 19, category: "찬스·선수", title: "19. 주장 #07 김민준 선수 응원가", file: "./audio/song19.mp3", lyrics: "RMBL의 에이스 김민준!\n시원하게 날려버려 김민준!" },
-      { id: 20, category: "찬스·선수", title: "20. 투수 #18 이서준 선수 응원가", file: "./audio/song20.mp3", lyrics: "마운드의 지배자 이서준!\n승리를 지켜내라 이서준!" }
+    // =========================================================================
+    // [설정 1] 구글 시트 또는 저장소 내 PDF/CSV 자동 불러오기 설정
+    // - 구글 시트: 파일 > 공유 > 웹에 게시 > CSV 선택 후 링크를 sheetCsvUrl에 붙여넣기
+    // - GitHub 파일: 저장소에 profiles.pdf 또는 profiles.csv를 올리면 자동으로 읽어옴
+    // =========================================================================
+    const PROFILE_CONFIG = {
+      sheetCsvUrl: "https://docs.google.com/spreadsheets/d/12JoP-4UUDM9fTPEqAEAaknqb_aIytoFux7Tj4jITJr4/edit?usp=sharing",          // 예: "https://docs.google.com/spreadsheets/d/e/.../pub?output=csv"
+      repoPdfPath: "./profiles.pdf",
+      repoCsvPath: "./profiles.csv"
+    };
+
+    // 기본 샘플 프로필 (시트/PDF가 없을 때 표시)
+    const DEFAULT_PROFILES = [
+      { role: "player", name: "김민준", sub: "블루 나이츠 · 주장", badge: "#07", line1: "포지션: 핵심 에이스", line2: "시즌 기록: 타율 .385 / 8홈런", color: "blue" },
+      { role: "player", name: "이서준", sub: "레드 호크스 · 투수", badge: "#18", line1: "포지션: 선발 투수", line2: "시즌 기록: 6승 1패 / 평균자책 1.85", color: "red" },
+      { role: "staff",  name: "박지훈", sub: "리그 운영위원회",   badge: "ADMIN", line1: "담당: 경기 일정 및 기록 총괄", line2: "자격: 공식 리그 운영진", color: "blue" },
+      { role: "staff",  name: "최현우", sub: "공식 심판진",       badge: "UMP", line1: "담당: 주심 및 규칙 판정", line2: "자격: 리그 공인 심판 자격", color: "red" }
     ];
 
+    // =========================================================================
+    // [설정 2] 응원가 20곡 목록 (가사 제거 · 오디오 전용)
+    // =========================================================================
+    const CHEER_SONGS = [
+      { id: 1,  category: "리그 공식", title: "01. RMBL 공식 찬가 - 승리의 함성", file: "./audio/song1.mp3" },
+      { id: 2,  category: "리그 공식", title: "02. 개막 오프닝 앤섬", file: "./audio/song2.mp3" },
+      { id: 3,  category: "리그 공식", title: "03. 라인업 출정가", file: "./audio/song3.mp3" },
+      { id: 4,  category: "리그 공식", title: "04. 승리 세리머니 송", file: "./audio/song4.mp3" },
+      { id: 5,  category: "팀 응원가", title: "05. 블루 나이츠 메인 응원가", file: "./audio/song5.mp3" },
+      { id: 6,  category: "팀 응원가", title: "06. 레드 호크스 메인 응원가", file: "./audio/song6.mp3" },
+      { id: 7,  category: "팀 응원가", title: "07. 블랙 팬서스 메인 응원가", file: "./audio/song7.mp3" },
+      { id: 8,  category: "팀 응원가", title: "08. 화이트 울브즈 메인 응원가", file: "./audio/song8.mp3" },
+      { id: 9,  category: "팀 응원가", title: "09. 블루 나이츠 승리의 연가", file: "./audio/song9.mp3" },
+      { id: 10, category: "팀 응원가", title: "10. 레드 호크스 투혼가", file: "./audio/song10.mp3" },
+      { id: 11, category: "팀 응원가", title: "11. 블랙 팬서스 돌격가", file: "./audio/song11.mp3" },
+      { id: 12, category: "팀 응원가", title: "12. 화이트 울브즈 환희가", file: "./audio/song12.mp3" },
+      { id: 13, category: "찬스·선수", title: "13. 공통 찬스 응원가 - 돌파하라!", file: "./audio/song13.mp3" },
+      { id: 14, category: "찬스·선수", title: "14. 공통 안타·득점 콜", file: "./audio/song14.mp3" },
+      { id: 15, category: "찬스·선수", title: "15. 홈런 대포 응원가", file: "./audio/song15.mp3" },
+      { id: 16, category: "찬스·선수", title: "16. 삼진 아웃 방어가", file: "./audio/song16.mp3" },
+      { id: 17, category: "찬스·선수", title: "17. 역전 만루 찬스가", file: "./audio/song17.mp3" },
+      { id: 18, category: "찬스·선수", title: "18. 9회말 끝내기 응원가", file: "./audio/song18.mp3" },
+      { id: 19, category: "찬스·선수", title: "19. 주장 #07 김민준 선수 응원가", file: "./audio/song19.mp3" },
+      { id: 20, category: "찬스·선수", title: "20. 투수 #18 이서준 선수 응원가", file: "./audio/song20.mp3" }
+    ];
+
+    let allProfiles = [...DEFAULT_PROFILES];
+    let currentProfileRole = 'all';
     let currentSongCategory = 'all';
 
     // 모바일 메뉴 토글
@@ -912,17 +910,244 @@
       document.getElementById('mainNav').classList.toggle('open');
     }
 
-    // 프로필 필터
-    function filterProfiles(role, btn) {
-      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+    // 프로필 카드 그리기
+    function renderProfiles() {
+      const grid = document.getElementById('profileGrid');
+      const filtered = allProfiles.filter(p => currentProfileRole === 'all' || p.role === currentProfileRole);
 
-      document.querySelectorAll('.profile-card').forEach(card => {
-        card.style.display = (role === 'all' || card.dataset.role === role) ? 'block' : 'none';
-      });
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b; padding:12px;">해당 분류에 등록된 프로필이 없습니다.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const isRed = p.color === 'red' || (p.color !== 'blue' && idx % 2 === 1);
+        return `
+          <div class="profile-card">
+            <div class="profile-top ${isRed ? 'red-bg' : ''}">
+              <div>
+                <strong>${escapeHtml(p.name)}</strong>
+                <div style="font-size:0.8rem; opacity:0.85;">${escapeHtml(p.sub)}</div>
+              </div>
+              <span class="back-num">${escapeHtml(p.badge)}</span>
+            </div>
+            <div class="profile-body">
+              ${p.line1 ? `<p>${escapeHtml(p.line1)}</p>` : ''}
+              ${p.line2 ? `<p>${escapeHtml(p.line2)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    // 응원가 카테고리 필터
+    function filterProfiles(role, btn) {
+      currentProfileRole = role;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProfiles();
+    }
+
+    // CSV 파싱 (시트 열 순서: 구분, 이름, 소속/직책, 번호/배지, 상세1, 상세2)
+    function parseCsvToProfiles(csvText) {
+      const lines = csvText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) return [];
+
+      const parsed = [];
+      lines.forEach((line, index) => {
+        const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+        // 첫 줄 헤더 건너뛰기
+        if (index === 0 && (cols[0].includes('구분') || cols[1]?.includes('이름'))) return;
+        if (cols.length < 2) return;
+
+        const rawRole = cols[0] || '';
+        const role = (rawRole.includes('운영') || rawRole.includes('심판') || rawRole.toLowerCase() === 'staff') ? 'staff' : 'player';
+        parsed.push({
+          role,
+          name: cols[1] || '이름 없음',
+          sub: cols[2] || '',
+          badge: cols[3] || (role === 'staff' ? 'STAFF' : '#00'),
+          line1: cols[4] || '',
+          line2: cols[5] || '',
+          color: index % 2 === 0 ? 'red' : 'blue'
+        });
+      });
+      return parsed;
+    }
+
+    // PDF 파싱 (줄 단위 텍스트 추출 -> "이름 | 소속 | 번호 | 상세1 | 상세2" 또는 4줄 단위 블록 인식)
+    async function parsePdfToProfiles(arrayBuffer) {
+      if (typeof pdfjsLib === 'undefined') {
+        throw new Error('PDF 라이브러리 로드 실패');
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      let lines = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const content = await page.getTextContent();
+        // Y좌표 기준으로 줄 묶기
+        const rowMap = new Map();
+        content.items.forEach(item => {
+          const y = Math.round(item.transform[5]);
+          if (!rowMap.has(y)) rowMap.set(y, []);
+          rowMap.get(y).push(item.str);
+        });
+        const sortedRows = [...rowMap.entries()].sort((a, b) => b[0] - a[0]);
+        sortedRows.forEach(([, strs]) => {
+          const line = strs.join(' ').trim();
+          if (line) lines.push(line);
+        });
+      }
+
+      // 구분자(| 또는 ,)가 있는 행 우선 파싱
+      const delimited = lines.filter(l => l.includes('|') || l.includes(','));
+      if (delimited.length > 0) {
+        return delimited.map((line, idx) => {
+          const parts = line.split(/[|,]/).map(s => s.trim());
+          const isStaff = (parts[0] || '').includes('운영') || (parts[0] || '').includes('심판');
+          if (parts.length >= 5 && (parts[0].includes('선수') || isStaff)) {
+            return {
+              role: isStaff ? 'staff' : 'player',
+              name: parts[1] || '',
+              sub: parts[2] || '',
+              badge: parts[3] || '',
+              line1: parts[4] || '',
+              line2: parts[5] || '',
+              color: idx % 2 === 1 ? 'red' : 'blue'
+            };
+          }
+          return {
+            role: isStaff ? 'staff' : 'player',
+            name: parts[0] || '이름 없음',
+            sub: parts[1] || '',
+            badge: parts[2] || '#00',
+            line1: parts[3] || '',
+            line2: parts[4] || '',
+            color: idx % 2 === 1 ? 'red' : 'blue'
+          };
+        });
+      }
+
+      // 구분자가 없는 일반 PDF는 4줄씩 1명의 카드로 묶기 (1줄: 이름, 2줄: 소속, 3줄: 번호/직책, 4줄: 소개)
+      const cards = [];
+      for (let i = 0; i < lines.length; i += 4) {
+        const chunk = lines.slice(i, i + 4);
+        const isStaff = chunk.join(' ').includes('운영') || chunk.join(' ').includes('심판');
+        cards.push({
+          role: isStaff ? 'staff' : 'player',
+          name: chunk[0] || '이름 없음',
+          sub: chunk[1] || '',
+          badge: chunk[2] || (isStaff ? 'STAFF' : '#00'),
+          line1: chunk[3] || '',
+          line2: '',
+          color: (i / 4) % 2 === 1 ? 'red' : 'blue'
+        });
+      }
+      return cards;
+    }
+
+    // 구글 시트 링크로 불러오기
+    async function loadFromSheetUrl(url, saveToStorage = true) {
+      const status = document.getElementById('profileStatusMsg');
+      try {
+        status.textContent = '구글 시트 데이터를 불러오는 중...';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('시트 응답 오류');
+        const text = await res.text();
+        const parsed = parseCsvToProfiles(text);
+        if (parsed.length === 0) throw new Error('시트에서 읽을 데이터가 없습니다.');
+
+        allProfiles = parsed;
+        renderProfiles();
+        status.textContent = `구글 시트에서 프로필 ${parsed.length}명을 불러왔습니다.`;
+        if (saveToStorage) localStorage.setItem('rmbl_saved_profiles', JSON.stringify(parsed));
+      } catch (err) {
+        status.textContent = '시트 불러오기 실패: 구글 시트 [파일 > 공유 > 웹에 게시 > CSV] 링크인지 확인해 주세요.';
+      }
+    }
+
+    function loadFromSheetInput() {
+      const url = document.getElementById('sheetUrlInput').value.trim();
+      if (!url) return alert('구글 시트 CSV 게시 링크를 입력해 주세요.');
+      loadFromSheetUrl(url, true);
+    }
+
+    // 사용자가 직접 CSV 또는 PDF 파일 업로드
+    async function handleProfileFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const status = document.getElementById('profileStatusMsg');
+
+      try {
+        if (file.name.toLowerCase().endsWith('.csv')) {
+          const text = await file.text();
+          const parsed = parseCsvToProfiles(text);
+          if (parsed.length === 0) throw new Error('CSV 데이터 없음');
+          allProfiles = parsed;
+          renderProfiles();
+          localStorage.setItem('rmbl_saved_profiles', JSON.stringify(parsed));
+          status.textContent = `CSV 파일(${file.name})에서 프로필 ${parsed.length}명을 적용했습니다.`;
+        } else if (file.name.toLowerCase().endsWith('.pdf')) {
+          status.textContent = 'PDF 파일을 분석하는 중...';
+          const buffer = await file.arrayBuffer();
+          const parsed = await parsePdfToProfiles(buffer);
+          if (parsed.length === 0) throw new Error('PDF 텍스트 추출 실패');
+          allProfiles = parsed;
+          renderProfiles();
+          localStorage.setItem('rmbl_saved_profiles', JSON.stringify(parsed));
+          status.textContent = `PDF 파일(${file.name})에서 프로필 ${parsed.length}명을 적용했습니다.`;
+        }
+      } catch (e) {
+        status.textContent = `파일 처리 중 오류가 발생했습니다: ${e.message}`;
+      }
+    }
+
+    // 페이지 시작 시 자동 프로필 로드 순서:
+    // 1) 설정된 구글 시트 URL -> 2) 저장소 내 profiles.csv -> 3) 저장소 내 profiles.pdf -> 4) 브라우저 저장 데이터 -> 5) 기본 샘플
+    async function initProfiles() {
+      if (PROFILE_CONFIG.sheetCsvUrl) {
+        await loadFromSheetUrl(PROFILE_CONFIG.sheetCsvUrl, false);
+        return;
+      }
+
+      try {
+        const csvRes = await fetch(PROFILE_CONFIG.repoCsvPath);
+        if (csvRes.ok) {
+          const parsed = parseCsvToProfiles(await csvRes.text());
+          if (parsed.length > 0) {
+            allProfiles = parsed;
+            renderProfiles();
+            document.getElementById('profileStatusMsg').textContent = `저장소 시트(profiles.csv)에서 ${parsed.length}명을 불러왔습니다.`;
+            return;
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const pdfRes = await fetch(PROFILE_CONFIG.repoPdfPath);
+        if (pdfRes.ok) {
+          const parsed = await parsePdfToProfiles(await pdfRes.arrayBuffer());
+          if (parsed.length > 0) {
+            allProfiles = parsed;
+            renderProfiles();
+            document.getElementById('profileStatusMsg').textContent = `저장소 PDF(profiles.pdf)에서 ${parsed.length}명을 불러왔습니다.`;
+            return;
+          }
+        }
+      } catch (_) {}
+
+      const cached = localStorage.getItem('rmbl_saved_profiles');
+      if (cached) {
+        try {
+          allProfiles = JSON.parse(cached);
+          document.getElementById('profileStatusMsg').textContent = `최근 업로드한 프로필 ${allProfiles.length}명이 표시되고 있습니다.`;
+        } catch (_) {}
+      }
+      renderProfiles();
+    }
+
+    // 응원가 필터 & 렌더링 (가사 제거)
     function filterSongs(category, btn) {
       currentSongCategory = category;
       btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -930,14 +1155,13 @@
       renderSongs();
     }
 
-    // 응원가 카드 렌더링
     function renderSongs() {
       const keyword = document.getElementById('songSearch').value.trim().toLowerCase();
       const grid = document.getElementById('songGrid');
 
       const filtered = CHEER_SONGS.filter(song => {
         const matchCat = (currentSongCategory === 'all' || song.category === currentSongCategory);
-        const matchText = song.title.toLowerCase().includes(keyword) || song.lyrics.toLowerCase().includes(keyword);
+        const matchText = song.title.toLowerCase().includes(keyword);
         return matchCat && matchText;
       });
 
@@ -948,34 +1172,31 @@
 
       grid.innerHTML = filtered.map((song, idx) => `
         <div class="song-card ${idx % 2 === 1 ? 'red-accent' : ''}">
-          <div class="song-header">
-            <div class="song-title-wrap">
-              <span class="song-tag">${song.category}</span>
-              <h4>${song.title}</h4>
-            </div>
-            <button class="btn ${idx % 2 === 1 ? 'btn-red' : 'btn-blue'}" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleLyrics('lyrics-${song.id}')">가사</button>
+          <div class="song-title-wrap">
+            <span class="song-tag">${song.category}</span>
+            <h4>${song.title}</h4>
           </div>
           <audio class="song-audio" controls preload="none" src="${song.file}" onplay="pauseOthers(this)"></audio>
-          <div class="lyrics-box" id="lyrics-${song.id}">${song.lyrics}</div>
         </div>
       `).join('');
     }
 
-    // 다른 곡 재생 시 기존 곡 자동 정지
     function pauseOthers(currentAudio) {
       document.querySelectorAll('.song-audio').forEach(audio => {
-        if (audio !== currentAudio) {
-          audio.pause();
-        }
+        if (audio !== currentAudio) audio.pause();
       });
     }
 
-    // 가사 열기/닫기
-    function toggleLyrics(id) {
-      document.getElementById(id).classList.toggle('open');
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // 초기 실행
+    // 초기화
+    initProfiles();
     renderSongs();
   </script>
 </body>
