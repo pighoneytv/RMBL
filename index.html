@@ -246,7 +246,7 @@
       color: var(--black);
     }
 
-    /* 3. CI (엠블럼 & 컬러 시스템) */
+    /* 3. CI */
     .ci-box {
       background-color: var(--black);
       color: var(--white);
@@ -340,11 +340,12 @@
       border-radius: 6px;
     }
 
-    /* 6. 프로필 (선수/운영진 카드) */
+    /* 6. 프로필 */
     .filter-tabs {
       display: flex;
       gap: 8px;
       margin-bottom: 20px;
+      flex-wrap: wrap;
     }
 
     .tab-btn {
@@ -405,56 +406,114 @@
       margin-top: 4px;
     }
 
-    /* 7. 응원단 & 8. 응원가 */
-    .cheer-layout {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 24px;
-    }
-
+    /* 7. 응원단 */
     .cheer-team-box {
       background: var(--black);
       color: var(--white);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 28px;
       border-top: 5px solid var(--red);
+      margin-bottom: 36px;
+    }
+
+    .cheer-member-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
     }
 
     .cheer-member {
+      background: #121826;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid #1e293b;
+      align-items: center;
     }
 
-    .cheer-member:last-child {
-      border-bottom: none;
+    /* 8. 응원가 (20곡 그리드 & 플레이어) */
+    .song-controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .song-search {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      min-width: 240px;
+      font-size: 0.92rem;
+    }
+
+    .song-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
     }
 
     .song-card {
       background: var(--white);
       border-radius: 12px;
-      padding: 22px;
-      margin-bottom: 14px;
+      padding: 20px;
       border-left: 5px solid var(--blue);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .song-card.red-accent {
+      border-left-color: var(--red);
     }
 
     .song-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .song-title-wrap h4 {
+      font-size: 1.05rem;
+      color: var(--black);
+    }
+
+    .song-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .song-audio {
+      width: 100%;
+      height: 38px;
     }
 
     .lyrics-box {
       background: #f8fafc;
-      padding: 14px;
+      padding: 12px 14px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       white-space: pre-line;
       color: #1e293b;
       border: 1px solid #e2e8f0;
+      display: none;
+    }
+
+    .lyrics-box.open {
+      display: block;
     }
 
     /* 푸터 */
@@ -483,9 +542,10 @@
       }
       nav.open { display: block; }
       nav ul { flex-direction: column; }
-      .ci-box, .cheer-layout { grid-template-columns: 1fr; }
+      .ci-box { grid-template-columns: 1fr; }
       .color-swatches { grid-template-columns: repeat(2, 1fr); }
       .hero h1 { font-size: 2rem; }
+      .song-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -507,7 +567,7 @@
           <li><a href="#standings">순위</a></li>
           <li><a href="#profiles">프로필</a></li>
           <li><a href="#cheer-squad">응원단</a></li>
-          <li><a href="#cheer-songs" class="highlight">응원가</a></li>
+          <li><a href="#cheer-songs" class="highlight">응원가 (20)</a></li>
         </ul>
       </nav>
     </div>
@@ -517,10 +577,10 @@
   <div class="hero">
     <span class="hero-tag">2026 SEASON LIVE</span>
     <h1>열정과 승부의 중심, RMBL</h1>
-    <p>공식 경기 일정, 실시간 팀 순위, 선수단 프로필부터 공식 응원가까지 리그의 모든 소식을 한곳에서 확인하세요.</p>
+    <p>공식 경기 일정, 실시간 팀 순위, 선수단 프로필부터 20곡의 공식 응원가 플레이어까지 한곳에서 확인하세요.</p>
     <div class="hero-btns">
       <a href="#schedule" class="btn btn-blue">경기 일정 확인</a>
-      <a href="#cheer-songs" class="btn btn-red">응원가 보기</a>
+      <a href="#cheer-songs" class="btn btn-red">응원가 듣기</a>
     </div>
   </div>
 
@@ -768,89 +828,155 @@
   <!-- 7. 응원단 & 8. 응원가 -->
   <section id="cheer-squad">
     <div class="section-header red-accent">
-      <h2>응원단 & 응원가</h2>
-      <span>CHEERING & ANTHEMS</span>
+      <h2>응원단</h2>
+      <span>CHEERING SQUAD</span>
     </div>
-    <div class="cheer-layout">
-      <!-- 7. 응원단 -->
-      <div class="cheer-team-box">
-        <h3 style="font-size: 1.35rem; margin-bottom: 6px;">📣 공식 응원단 소개</h3>
-        <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px;">경기장의 열기를 이끄는 공식 응원단 라인업입니다.</p>
+    <div class="cheer-team-box">
+      <h3 style="font-size: 1.35rem; margin-bottom: 6px;">📣 공식 응원단 라인업</h3>
+      <p style="color: #94a3b8; font-size: 0.9rem;">경기장의 열기를 이끄는 공식 응원단입니다.</p>
+      <div class="cheer-member-grid">
         <div class="cheer-member">
           <span><strong>응원단장</strong></span>
-          <span style="color:#60a5fa;">강태양 단장</span>
+          <span style="color:#60a5fa; font-weight:700;">강태양 단장</span>
         </div>
         <div class="cheer-member">
           <span><strong>치어리더 팀장</strong></span>
-          <span style="color:#f87171;">한소희</span>
+          <span style="color:#f87171; font-weight:700;">한소희</span>
         </div>
         <div class="cheer-member">
           <span><strong>치어리더</strong></span>
           <span>정유진 · 윤채원</span>
         </div>
         <div class="cheer-member">
-          <span><strong>응원 구호</strong></span>
-          <span>"끝까지 달린다! 승리의 RMBL!"</span>
-        </div>
-      </div>
-
-      <!-- 8. 응원가 -->
-      <div id="cheer-songs">
-        <div class="song-card">
-          <div class="song-header">
-            <h3>🎵 리그 공식 찬가 - 승리의 함성</h3>
-            <button class="btn btn-blue" style="padding:6px 14px; font-size:0.82rem;" onclick="toggleLyrics('lyrics1')">가사 접기/펼치기</button>
-          </div>
-          <div class="lyrics-box" id="lyrics1">푸른 심장 붉은 열정 하나로 모여
-거침없이 달려간다 승리를 향해
-워어어~ 워어어~ 영원한 챔피언
-오늘도 외쳐라 승리의 함성!</div>
-        </div>
-
-        <div class="song-card" style="border-left-color: var(--red);">
-          <div class="song-header">
-            <h3>🔥 찬스 공통 응원가 - 돌파하라!</h3>
-            <button class="btn btn-red" style="padding:6px 14px; font-size:0.82rem;" onclick="toggleLyrics('lyrics2')">가사 접기/펼치기</button>
-          </div>
-          <div class="lyrics-box" id="lyrics2">날려버려 저 하늘 끝까지 (짝짝 짝짝짝!)
-멈추지 마 우리의 질주는 지금부터야!
-안타! 홈런! 승리를 가져와라!</div>
+          <span><strong>공식 슬로건</strong></span>
+          <span>"승리의 RMBL!"</span>
         </div>
       </div>
     </div>
+
+    <div id="cheer-songs" class="section-header">
+      <h2>응원가 (총 20곡)</h2>
+      <span>OFFICIAL ANTHEMS</span>
+    </div>
+
+    <div class="song-controls-bar">
+      <div class="filter-tabs" style="margin-bottom:0;">
+        <button class="tab-btn active" onclick="filterSongs('all', this)">전체 (20)</button>
+        <button class="tab-btn" onclick="filterSongs('리그 공식', this)">리그 공식</button>
+        <button class="tab-btn" onclick="filterSongs('팀 응원가', this)">팀 응원가</button>
+        <button class="tab-btn" onclick="filterSongs('찬스·선수', this)">찬스·선수</button>
+      </div>
+      <input type="text" id="songSearch" class="song-search" placeholder="곡 제목이나 가사 검색..." oninput="renderSongs()" />
+    </div>
+
+    <div class="song-grid" id="songGrid"></div>
   </section>
 
   <!-- 푸터 -->
   <footer>
     <p><strong>RMBL OFFICIAL LEAGUE</strong> · All Rights Reserved.</p>
-    <p style="margin-top: 6px; font-size: 0.82rem;">본 페이지의 팀명, 일정, 기록, 가사는 자유롭게 수정하여 사용하실 수 있습니다.</p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">응원가 파일은 저장소의 <code>audio/song1.mp3</code> ~ <code>audio/song20.mp3</code> 경로에 업로드해 주세요.</p>
   </footer>
 
   <script>
-    // 모바일 메뉴 열기/닫기
+    // ==========================================
+    // 응원가 20곡 목록 (제목, 분류, 파일경로, 가사 수정 가능)
+    // ==========================================
+    const CHEER_SONGS = [
+      { id: 1,  category: "리그 공식", title: "01. RMBL 공식 찬가 - 승리의 함성", file: "./audio/song1.mp3",  lyrics: "푸른 심장 붉은 열정 하나로 모여\n거침없이 달려간다 승리를 향해\n워어어~ 영원한 챔피언 RMBL!" },
+      { id: 2,  category: "리그 공식", title: "02. 개막 오프닝 앤섬", file: "./audio/song2.mp3",  lyrics: "지금 이 순간 시작되는 전설\n모두 함께 외쳐라 RMBL!" },
+      { id: 3,  category: "리그 공식", title: "03. 라인업 출정가", file: "./audio/song3.mp3",  lyrics: "한 걸음씩 나아간다 승리의 길로\n우리의 이름은 RMBL!" },
+      { id: 4,  category: "리그 공식", title: "04. 승리 세리머니 송", file: "./audio/song4.mp3",  lyrics: "승리의 깃발을 높이 들어라\n오늘의 주인공은 바로 우리다!" },
+      { id: 5,  category: "팀 응원가", title: "05. 블루 나이츠 메인 응원가", file: "./audio/song5.mp3",  lyrics: "푸른 기사단 거침없이 진격하라\n승리는 언제나 블루 나이츠의 것!" },
+      { id: 6,  category: "팀 응원가", title: "06. 레드 호크스 메인 응원가", file: "./audio/song6.mp3",  lyrics: "붉은 날개를 펼치고 비상하라\n하늘을 지배하라 레드 호크스!" },
+      { id: 7,  category: "팀 응원가", title: "07. 블랙 팬서스 메인 응원가", file: "./audio/song7.mp3",  lyrics: "어둠을 가르는 폭발적인 질주\n끝까지 물러서지 않는다 블랙 팬서스!" },
+      { id: 8,  category: "팀 응원가", title: "08. 화이트 울브즈 메인 응원가", file: "./audio/song8.mp3",  lyrics: "하얀 늑대의 포효가 울려 퍼진다\n하나 된 힘으로 승리하라 화이트 울브즈!" },
+      { id: 9,  category: "팀 응원가", title: "09. 블루 나이츠 승리의 연가", file: "./audio/song9.mp3",  lyrics: "워어어어~ 블루 나이츠!\n끝까지 함께 간다 승리의 그날까지!" },
+      { id: 10, category: "팀 응원가", title: "10. 레드 호크스 투혼가", file: "./audio/song10.mp3", lyrics: "뜨거운 심장으로 맞서 싸워라\n불꽃처럼 타올라라 레드 호크스!" },
+      { id: 11, category: "팀 응원가", title: "11. 블랙 팬서스 돌격가", file: "./audio/song11.mp3", lyrics: "전진하라 블랙 팬서스 (짝짝 짝짝짝!)\n승리의 함성을 울려라!" },
+      { id: 12, category: "팀 응원가", title: "12. 화이트 울브즈 환희가", file: "./audio/song12.mp3", lyrics: "달려라 화이트 울브즈 저 끝까지\n우리의 승리를 노래하자!" },
+      { id: 13, category: "찬스·선수", title: "13. 공통 찬스 응원가 - 돌파하라!", file: "./audio/song13.mp3", lyrics: "날려버려 저 하늘 끝까지 (짝짝 짝짝짝!)\n멈추지 마 우리의 질주는 지금부터야!" },
+      { id: 14, category: "찬스·선수", title: "14. 공통 안타·득점 콜", file: "./audio/song14.mp3", lyrics: "안타! 안타! 날려버려라!\n득점! 득점! 승리를 가져와라!" },
+      { id: 15, category: "찬스·선수", title: "15. 홈런 대포 응원가", file: "./audio/song15.mp3", lyrics: "담장을 넘어 저 별빛까지\n쏘아 올려라 홈런포!" },
+      { id: 16, category: "찬스·선수", title: "16. 삼진 아웃 방어가", file: "./audio/song16.mp3", lyrics: "스트라이크 아웃! 완벽한 제구\n철벽 마운드를 지켜라!" },
+      { id: 17, category: "찬스·선수", title: "17. 역전 만루 찬스가", file: "./audio/song17.mp3", lyrics: "지금이 기회다 뒤집어라!\n모두 일어나 함께 외쳐라!" },
+      { id: 18, category: "찬스·선수", title: "18. 9회말 끝내기 응원가", file: "./audio/song18.mp3", lyrics: "마지막 아웃카운트 그 순간까지\n포기는 없다 끝까지 간다!" },
+      { id: 19, category: "찬스·선수", title: "19. 주장 #07 김민준 선수 응원가", file: "./audio/song19.mp3", lyrics: "RMBL의 에이스 김민준!\n시원하게 날려버려 김민준!" },
+      { id: 20, category: "찬스·선수", title: "20. 투수 #18 이서준 선수 응원가", file: "./audio/song20.mp3", lyrics: "마운드의 지배자 이서준!\n승리를 지켜내라 이서준!" }
+    ];
+
+    let currentSongCategory = 'all';
+
+    // 모바일 메뉴 토글
     function toggleMenu() {
       document.getElementById('mainNav').classList.toggle('open');
     }
 
-    // 프로필 필터 기능
+    // 프로필 필터
     function filterProfiles(role, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
       document.querySelectorAll('.profile-card').forEach(card => {
-        if (role === 'all' || card.dataset.role === role) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
+        card.style.display = (role === 'all' || card.dataset.role === role) ? 'block' : 'none';
+      });
+    }
+
+    // 응원가 카테고리 필터
+    function filterSongs(category, btn) {
+      currentSongCategory = category;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSongs();
+    }
+
+    // 응원가 카드 렌더링
+    function renderSongs() {
+      const keyword = document.getElementById('songSearch').value.trim().toLowerCase();
+      const grid = document.getElementById('songGrid');
+
+      const filtered = CHEER_SONGS.filter(song => {
+        const matchCat = (currentSongCategory === 'all' || song.category === currentSongCategory);
+        const matchText = song.title.toLowerCase().includes(keyword) || song.lyrics.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:#64748b; padding:20px;">검색 조건에 맞는 응원가가 없습니다.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((song, idx) => `
+        <div class="song-card ${idx % 2 === 1 ? 'red-accent' : ''}">
+          <div class="song-header">
+            <div class="song-title-wrap">
+              <span class="song-tag">${song.category}</span>
+              <h4>${song.title}</h4>
+            </div>
+            <button class="btn ${idx % 2 === 1 ? 'btn-red' : 'btn-blue'}" style="padding:5px 11px; font-size:0.78rem;" onclick="toggleLyrics('lyrics-${song.id}')">가사</button>
+          </div>
+          <audio class="song-audio" controls preload="none" src="${song.file}" onplay="pauseOthers(this)"></audio>
+          <div class="lyrics-box" id="lyrics-${song.id}">${song.lyrics}</div>
+        </div>
+      `).join('');
+    }
+
+    // 다른 곡 재생 시 기존 곡 자동 정지
+    function pauseOthers(currentAudio) {
+      document.querySelectorAll('.song-audio').forEach(audio => {
+        if (audio !== currentAudio) {
+          audio.pause();
         }
       });
     }
 
-    // 응원가 가사 토글
+    // 가사 열기/닫기
     function toggleLyrics(id) {
-      const box = document.getElementById(id);
-      box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+      document.getElementById(id).classList.toggle('open');
     }
+
+    // 초기 실행
+    renderSongs();
   </script>
 </body>
 </html>
