@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMBL | 공식 리그 포털</title>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0d14;
+      --dark-card: #121723;
+      --navy-border: #1e293b;
+      --blue: #1d4ed8;
+      --blue-bright: #3b82f6;
+      --red: #dc2626;
+      --red-bright: #ef4444;
+      --white: #ffffff;
+      --gray-bg: #f4f6fa;
+      --text-dark: #111827;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--gray-bg);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* 1. 상단 메뉴바 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--black);
+      border-bottom: 3px solid var(--blue);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 1.45rem;
+      letter-spacing: 1px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--blue), var(--red));
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--blue);
+      color: var(--white);
+    }
+
+    nav a.highlight {
+      border: 1px solid var(--red);
+      color: var(--white);
+    }
+
+    nav a.highlight:hover {
+      background-color: var(--red);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid #334155;
+      color: var(--white);
+      font-size: 1.3rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* 메인 배너 (Hero) */
+    .hero {
+      background: linear-gradient(125deg, var(--black) 55%, #111c3d 85%, #3b0d14 100%);
+      color: var(--white);
+      padding: 72px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--red);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: var(--red);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: #cbd5e1;
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-bright);
+    }
+
+    .btn-red {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background-color: var(--red-bright);
+    }
+
+    /* 공통 섹션 스타일 */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      border-left: 6px solid var(--blue);
+      padding-left: 14px;
+    }
+
+    .section-header.red-accent {
+      border-left-color: var(--red);
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    .section-header span {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* 2. 리그 소개 */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 26px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid var(--black);
+    }
+
+    .card.blue-top { border-top-color: var(--blue); }
+    .card.red-top { border-top-color: var(--red); }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+      color: var(--black);
+    }
+
+    /* 3. CI (엠블럼 & 컬러 시스템) */
+    .ci-box {
+      background-color: var(--black);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .ci-emblem {
+      background: linear-gradient(145deg, #161e31, #090c12);
+      border: 2px solid var(--blue);
+      border-radius: 14px;
+      padding: 32px;
+      text-align: center;
+    }
+
+    .emblem-circle {
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: conic-gradient(var(--blue) 0deg 180deg, var(--red) 180deg 360deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .emblem-inner {
+      width: 100%;
+      height: 100%;
+      background-color: var(--black);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .emblem-inner small {
+      font-size: 0.65rem;
+      color: #94a3b8;
+      letter-spacing: 2px;
+    }
+
+    .color-swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .swatch {
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #334155;
+    }
+
+    /* 4. 일정표 & 5. 순위표 공통 테이블 */
+    .table-wrap {
+      background: var(--white);
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      min-width: 600px;
+    }
+
+    thead {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.95rem;
+    }
+
+    tbody tr:hover {
+      background-color: #f8fafc;
+    }
+
+    .badge-status {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-live { background: #fee2e2; color: var(--red); }
+    .status-upcoming { background: #dbeafe; color: var(--blue); }
+    .status-end { background: #e2e8f0; color: #334155; }
+
+    .rank-1 {
+      background-color: var(--blue);
+      color: var(--white);
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* 6. 프로필 (선수/운영진 카드) */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: var(--white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .profile-card {
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .profile-top {
+      background: linear-gradient(135deg, var(--black), var(--blue));
+      color: var(--white);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profile-top.red-bg {
+      background: linear-gradient(135deg, var(--black), var(--red));
+    }
+
+    .back-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      opacity: 0.9;
+    }
+
+    .profile-body {
+      padding: 18px 20px;
+    }
+
+    .profile-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 7. 응원단 & 8. 응원가 */
+    .cheer-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+    }
+
+    .cheer-team-box {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 28px;
+      border-top: 5px solid var(--red);
+    }
+
+    .cheer-member {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .cheer-member:last-child {
+      border-bottom: none;
+    }
+
+    .song-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 14px;
+      border-left: 5px solid var(--blue);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .song-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .lyrics-box {
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      white-space: pre-line;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* 푸터 */
+    footer {
+      background-color: var(--black);
+      color: #94a3b8;
+      text-align: center;
+      padding: 36px 20px;
+      margin-top: 40px;
+      border-top: 3px solid var(--red);
+      font-size: 0.9rem;
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 860px) {
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--black);
+        padding: 16px 20px;
+        border-bottom: 2px solid var(--blue);
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; }
+      .ci-box, .cheer-layout { grid-template-columns: 1fr; }
+      .color-swatches { grid-template-columns: repeat(2, 1fr); }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 메뉴바 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">OFFICIAL</span>
+        <span>RMBL LEAGUE</span>
+      </a>
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#about">리그소개</a></li>
+          <li><a href="#ci">CI</a></li>
+          <li><a href="#schedule">일정표</a></li>
+          <li><a href="#standings">순위</a></li>
+          <li><a href="#profiles">프로필</a></li>
+          <li><a href="#cheer-squad">응원단</a></li>
+          <li><a href="#cheer-songs" class="highlight">응원가</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 메인 타이틀 배너 -->
+  <div class="hero">
+    <span class="hero-tag">2026 SEASON LIVE</span>
+    <h1>열정과 승부의 중심, RMBL</h1>
+    <p>공식 경기 일정, 실시간 팀 순위, 선수단 프로필부터 공식 응원가까지 리그의 모든 소식을 한곳에서 확인하세요.</p>
+    <div class="hero-btns">
+      <a href="#schedule" class="btn btn-blue">경기 일정 확인</a>
+      <a href="#cheer-songs" class="btn btn-red">응원가 보기</a>
+    </div>
+  </div>
+
+  <!-- 2. 리그소개 -->
+  <section id="about">
+    <div class="section-header">
+      <h2>리그소개</h2>
+      <span>ABOUT LEAGUE</span>
+    </div>
+    <div class="about-grid">
+      <div class="card blue-top">
+        <h3>🏆 리그 비전</h3>
+        <p>공정한 경기 운영과 체계적인 기록 관리를 바탕으로 모두가 함께 즐기는 최고 수준의 리그 문화를 만들어 갑니다.</p>
+      </div>
+      <div class="card red-top">
+        <h3>⚡ 정규 시즌 운영</h3>
+        <p>팀별 정규 리그 라운드와 포스트시즌 시리즈를 통해 매 경기 박진감 넘치는 승부를 펼칩니다.</p>
+      </div>
+      <div class="card">
+        <h3>📢 팬 & 커뮤니티</h3>
+        <p>공식 응원단과 구단별 응원가 문화를 통해 선수와 팬이 하나 되는 열정적인 현장을 지향합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CI -->
+  <section id="ci">
+    <div class="section-header red-accent">
+      <h2>CI (Corporate Identity)</h2>
+      <span>BRAND IDENTITY</span>
+    </div>
+    <div class="ci-box">
+      <div class="ci-emblem">
+        <div class="emblem-circle">
+          <div class="emblem-inner">
+            RMBL
+            <small>LEAGUE</small>
+          </div>
+        </div>
+        <p style="font-weight: 700; color: #e2e8f0;">공식 리그 엠블럼</p>
+        <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 4px;">승리의 블루와 열정의 레드를 결합한 상징</p>
+      </div>
+      <div>
+        <h3 style="font-size: 1.4rem; margin-bottom: 10px;">브랜드 컬러 시스템</h3>
+        <p style="color: #cbd5e1; font-size: 0.95rem;">
+          RMBL의 공식 CI는 <strong>블랙(무게감·신뢰)</strong>을 중심으로 <strong>블루(냉철한 전략)</strong>, <strong>레드(뜨거운 투지)</strong>, <strong>화이트(공정함)</strong>의 4가지 핵심 컬러로 구성됩니다.
+        </p>
+        <div class="color-swatches">
+          <div class="swatch" style="background:#0a0d14; color:#fff;">BLACK<br>#0A0D14</div>
+          <div class="swatch" style="background:#1d4ed8; color:#fff;">BLUE<br>#1D4ED8</div>
+          <div class="swatch" style="background:#dc2626; color:#fff;">RED<br>#DC2626</div>
+          <div class="swatch" style="background:#ffffff; color:#0a0d14;">WHITE<br>#FFFFFF</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 일정표 -->
+  <section id="schedule">
+    <div class="section-header">
+      <h2>일정표</h2>
+      <span>MATCH SCHEDULE</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>날짜</th>
+            <th>시간</th>
+            <th>홈 팀</th>
+            <th>스코어 / 매치</th>
+            <th>원정 팀</th>
+            <th>상태</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026.12.12 (토)</td>
+            <td>19:00</td>
+            <td><strong>블루 나이츠</strong></td>
+            <td><strong>5 : 3</strong></td>
+            <td>레드 호크스</td>
+            <td><span class="badge-status status-end">경기종료</span></td>
+          </tr>
+          <tr>
+            <td>2026.12.13 (일)</td>
+            <td>18:00</td>
+            <td><strong>블랙 팬서스</strong></td>
+            <td><strong>VS</strong></td>
+            <td>화이트 울브즈</td>
+            <td><span class="badge-status status-live">진행중</span></td>
+          </tr>
+          <tr>
+            <td>2026.12.19 (토)</td>
+            <td>19:00</td>
+            <td><strong>레드 호크스</strong></td>
+            <td><strong>VS</strong></td>
+            <td>블랙 팬서스</td>
+            <td><span class="badge-status status-upcoming">예정</span></td>
+          </tr>
+          <tr>
+            <td>2026.12.20 (일)</td>
+            <td>18:00</td>
+            <td><strong>화이트 울브즈</strong></td>
+            <td><strong>VS</strong></td>
+            <td>블루 나이츠</td>
+            <td><span class="badge-status status-upcoming">예정</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. 순위 -->
+  <section id="standings">
+    <div class="section-header red-accent">
+      <h2>순위</h2>
+      <span>STANDINGS</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>순위</th>
+            <th>팀명</th>
+            <th>경기</th>
+            <th>승</th>
+            <th>무</th>
+            <th>패</th>
+            <th>승률</th>
+            <th>게임차</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="rank-1">1</span></td>
+            <td><strong>블루 나이츠</strong></td>
+            <td>12</td>
+            <td>9</td>
+            <td>0</td>
+            <td>3</td>
+            <td><strong>0.750</strong></td>
+            <td>-</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td><strong>레드 호크스</strong></td>
+            <td>12</td>
+            <td>7</td>
+            <td>1</td>
+            <td>4</td>
+            <td><strong>0.636</strong></td>
+            <td>1.5</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td><strong>블랙 팬서스</strong></td>
+            <td>12</td>
+            <td>5</td>
+            <td>1</td>
+            <td>6</td>
+            <td><strong>0.455</strong></td>
+            <td>3.5</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td><strong>화이트 울브즈</strong></td>
+            <td>12</td>
+            <td>2</td>
+            <td>0</td>
+            <td>10</td>
+            <td><strong>0.167</strong></td>
+            <td>7.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. 프로필 -->
+  <section id="profiles">
+    <div class="section-header">
+      <h2>프로필</h2>
+      <span>PLAYERS & STAFF</span>
+    </div>
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterProfiles('all', this)">전체</button>
+      <button class="tab-btn" onclick="filterProfiles('player', this)">선수단</button>
+      <button class="tab-btn" onclick="filterProfiles('staff', this)">운영·심판진</button>
+    </div>
+    <div class="profile-grid" id="profileGrid">
+      <div class="profile-card" data-role="player">
+        <div class="profile-top">
+          <div>
+            <strong>김민준</strong>
+            <div style="font-size:0.8rem; opacity:0.85;">블루 나이츠 · 주장</div>
+          </div>
+          <span class="back-num">#07</span>
+        </div>
+        <div class="profile-body">
+          <p><strong>포지션:</strong> 핵심 에이스</p>
+          <p><strong>시즌 기록:</strong> 타율 .385 / 8홈런</p>
+        </div>
+      </div>
+
+      <div class="profile-card" data-role="player">
+        <div class="profile-top red-bg">
+          <div>
+            <strong>이서준</strong>
+            <div style="font-size:0.8rem; opacity:0.85;">레드 호크스 · 투수</div>
+          </div>
+          <span class="back-num">#18</span>
+        </div>
+        <div class="profile-body">
+          <p><strong>포지션:</strong> 선발 투수</p>
+          <p><strong>시즌 기록:</strong> 6승 1패 / 평균자책 1.85</p>
+        </div>
+      </div>
+
+      <div class="profile-card" data-role="staff">
+        <div class="profile-top">
+          <div>
+            <strong>박지훈</strong>
+            <div style="font-size:0.8rem; opacity:0.85;">리그 운영위원회</div>
+          </div>
+          <span class="back-num">ADMIN</span>
+        </div>
+        <div class="profile-body">
+          <p><strong>담당:</strong> 경기 일정 및 기록 총괄</p>
+          <p><strong>자격:</strong> 공식 리그 운영진</p>
+        </div>
+      </div>
+
+      <div class="profile-card" data-role="staff">
+        <div class="profile-top red-bg">
+          <div>
+            <strong>최현우</strong>
+            <div style="font-size:0.8rem; opacity:0.85;">공식 심판진</div>
+          </div>
+          <span class="back-num">UMP</span>
+        </div>
+        <div class="profile-body">
+          <p><strong>담당:</strong> 주심 및 규칙 판정</p>
+          <p><strong>자격:</strong> 리그 공인 심판 자격</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 응원단 & 8. 응원가 -->
+  <section id="cheer-squad">
+    <div class="section-header red-accent">
+      <h2>응원단 & 응원가</h2>
+      <span>CHEERING & ANTHEMS</span>
+    </div>
+    <div class="cheer-layout">
+      <!-- 7. 응원단 -->
+      <div class="cheer-team-box">
+        <h3 style="font-size: 1.35rem; margin-bottom: 6px;">📣 공식 응원단 소개</h3>
+        <p style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 18px;">경기장의 열기를 이끄는 공식 응원단 라인업입니다.</p>
+        <div class="cheer-member">
+          <span><strong>응원단장</strong></span>
+          <span style="color:#60a5fa;">강태양 단장</span>
+        </div>
+        <div class="cheer-member">
+          <span><strong>치어리더 팀장</strong></span>
+          <span style="color:#f87171;">한소희</span>
+        </div>
+        <div class="cheer-member">
+          <span><strong>치어리더</strong></span>
+          <span>정유진 · 윤채원</span>
+        </div>
+        <div class="cheer-member">
+          <span><strong>응원 구호</strong></span>
+          <span>"끝까지 달린다! 승리의 RMBL!"</span>
+        </div>
+      </div>
+
+      <!-- 8. 응원가 -->
+      <div id="cheer-songs">
+        <div class="song-card">
+          <div class="song-header">
+            <h3>🎵 리그 공식 찬가 - 승리의 함성</h3>
+            <button class="btn btn-blue" style="padding:6px 14px; font-size:0.82rem;" onclick="toggleLyrics('lyrics1')">가사 접기/펼치기</button>
+          </div>
+          <div class="lyrics-box" id="lyrics1">푸른 심장 붉은 열정 하나로 모여
+거침없이 달려간다 승리를 향해
+워어어~ 워어어~ 영원한 챔피언
+오늘도 외쳐라 승리의 함성!</div>
+        </div>
+
+        <div class="song-card" style="border-left-color: var(--red);">
+          <div class="song-header">
+            <h3>🔥 찬스 공통 응원가 - 돌파하라!</h3>
+            <button class="btn btn-red" style="padding:6px 14px; font-size:0.82rem;" onclick="toggleLyrics('lyrics2')">가사 접기/펼치기</button>
+          </div>
+          <div class="lyrics-box" id="lyrics2">날려버려 저 하늘 끝까지 (짝짝 짝짝짝!)
+멈추지 마 우리의 질주는 지금부터야!
+안타! 홈런! 승리를 가져와라!</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <p><strong>RMBL OFFICIAL LEAGUE</strong> · All Rights Reserved.</p>
+    <p style="margin-top: 6px; font-size: 0.82rem;">본 페이지의 팀명, 일정, 기록, 가사는 자유롭게 수정하여 사용하실 수 있습니다.</p>
+  </footer>
+
+  <script>
+    // 모바일 메뉴 열기/닫기
+    function toggleMenu() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    // 프로필 필터 기능
+    function filterProfiles(role, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.profile-card').forEach(card => {
+        if (role === 'all' || card.dataset.role === role) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 응원가 가사 토글
+    function toggleLyrics(id) {
+      const box = document.getElementById(id);
+      box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
